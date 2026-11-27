@@ -9,7 +9,7 @@ import { absoluteUrl } from '@/lib/store';
 export const metadata = metadataFor('/shop');
 
 const shopFaqs: readonly (readonly [string, string])[] = [
-  ['¿Qué productos pueden aparecer en el catálogo?', 'Únicamente categorías permitidas de parafarmacia, como cosmética e higiene, después de una revisión manual.'],
+  ['¿Qué productos pueden aparecer en el catálogo?', 'El catálogo puede incluir referencias de parafarmacia y productos regulados después de completar la revisión comercial, documental y legal correspondiente.'],
   ['¿Cómo se confirma la disponibilidad?', 'La disponibilidad definitiva se comprueba durante la preparación del pedido.'],
   ['¿Cómo se paga el pedido?', 'El importe se abona contra reembolso al recibirlo; no se realiza ningún cobro online.'],
 ];
@@ -23,11 +23,11 @@ export default function ShopPage() {
 
   return <><JsonLd data={structuredData}/><div className="wrap shop-page shop-page-wide">
     <nav className="breadcrumbs shop-breadcrumbs" aria-label="Ruta de navegación"><Link href="/">Inicio</Link><ChevronRight aria-hidden/><span>Catálogo</span></nav>
-    <div className="page-intro"><span className="kicker dark">CATÁLOGO</span><h1>Catálogo de saludonnet</h1><p>Consulta productos de cuidado personal y parafarmacia y prepara tu pedido.</p></div>
+    <div className="page-intro"><span className="kicker dark">CATÁLOGO</span><h1>Catálogo de saludonnet</h1><p>Consulta referencias de parafarmacia y productos regulados revisados y prepara tu pedido cuando el servicio esté habilitado.</p></div>
     <div className="catalog-preview-note"><strong>Pago contra reembolso.</strong><span>El pedido se abona al recibirlo y la disponibilidad definitiva se confirma durante la preparación.</span></div>
     <div id="categorias"><Suspense fallback={<p>Cargando el catálogo…</p>}><ShopCatalog/></Suspense></div>
     <section className="shop-seo-content" aria-labelledby="shop-verification-title">
-      <div><span className="kicker dark">INFORMACIÓN Y VERIFICACIÓN</span><h2 id="shop-verification-title">Un catálogo limitado a parafarmacia</h2><p>Las referencias pertenecen a categorías permitidas de cuidado personal, cosmética e higiene. No vendemos medicamentos.</p></div>
+      <div><span className="kicker dark">INFORMACIÓN Y VERIFICACIÓN</span><h2 id="shop-verification-title">Catálogo sujeto a revisión</h2><p>Cada referencia debe contar con la documentación, autorización, etiquetado, disponibilidad y condiciones de dispensación aplicables antes de que el checkout pueda activarse.</p></div>
       <div className="faq-list">{shopFaqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden>+</span></summary><p>{answer}</p></details>)}</div>
     </section>
   </div></>;

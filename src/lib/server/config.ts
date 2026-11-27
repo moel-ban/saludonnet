@@ -34,6 +34,9 @@ export function smtpSettings() {
 export function orderingConfigured() {
   try {
     if (process.env.ORDERING_ENABLED !== 'true' || process.env.COMMERCE_REVIEWED !== 'true'
+      || process.env.REGULATED_PRODUCTS_ENABLED !== 'true'
+      || process.env.REGULATED_PRODUCTS_REVIEWED !== 'true'
+      || !process.env.REGULATED_PRODUCTS_REVIEW_REFERENCE
       || !process.env.DATABASE_URL || !process.env.CHECKOUT_POLICY_VERSION
       || (process.env.EMAIL_WORKER_SECRET?.length || 0) < 32) return false;
     environment(); appOrigin(); serverSecret(); smtpSettings();

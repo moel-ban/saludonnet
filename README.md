@@ -2,7 +2,7 @@
 
 Sitio de parafarmacia construido con Next.js App Router, React, TypeScript, Prisma y PostgreSQL. La experiencia está en español y el flujo comprable admite exclusivamente cosmética, complementos alimenticios, higiene y ortopedia menor revisados de forma manual.
 
-> **Sitio en preparación.** La infraestructura de pedidos está implementada, pero falla de forma cerrada: el catálogo comprable está vacío y `ORDERING_ENABLED=false`. No se activa ningún pedido hasta completar la revisión comercial, la migración, las credenciales y las comprobaciones de producción.
+> **Catálogo configurado.** El proyecto incluye las diez referencias del catálogo Meravia Farma con sus imágenes oficiales, presentaciones y precios. El checkout permanece protegido por configuración: solo se activa cuando se completan la revisión comercial y regulatoria, la migración, las credenciales y las comprobaciones de producción.
 
 ## Desarrollo local
 
@@ -24,7 +24,7 @@ npm run test:orders
 npm run build
 ```
 
-En `npm run dev`, los diez borradores P1–P10 disponen de precios fijos de demostración y de un flujo local de cesta y checkout simulado. Este modo depende de la compilación de desarrollo y de un host loopback; no guarda pedidos en PostgreSQL, no procesa pagos y no envía correos. `next build` y `next start` conservan los borradores fuera de la cesta y mantienen el checkout real cerrado mientras no existan productos comerciales verificados.
+En `npm run dev`, las diez referencias P1–P10 disponen de precios fijos de demostración y de un flujo local de cesta. Este modo depende de la compilación de desarrollo y de un host loopback; no procesa pagos ni envía correos. El checkout real requiere la configuración operativa y regulatoria completa descrita en `.env.example`.
 
 Para probar específicamente el flujo local, inicia `npm run dev` y, en otra terminal, ejecuta:
 
@@ -75,7 +75,7 @@ APP_ENV=test RUN_CONSULTATION_INTEGRATION_TESTS=true npm run test:consultations:
 - `/` — portada informativa y acceso al clúster de salud sexual masculina.
 - `/salud-sexual-masculina` — guía principal.
 - `/problemas-de-ereccion`, `/viagra`, `/sildenafilo`, `/tadalafilo` y `/sildenafilo-vs-tadalafilo` — guías con fuentes oficiales.
-- `/shop` — diez borradores informativos de parafarmacia, sin precio ni compra y en `noindex`.
+- `/shop` — catálogo de diez referencias con imagen, presentación y precio; la compra depende de las banderas de habilitación del entorno.
 - `/shop/[slug]` — ficha dinámica no indexable de cada borrador.
 - `/carrito` — cesta persistida en `localStorage`; `/cart` se conserva como ruta compatible.
 - `/checkout` — registro seguro de pedidos; permanece deshabilitado hasta cumplir toda la configuración y disponer de productos permitidos revisados.
@@ -88,8 +88,8 @@ APP_ENV=test RUN_CONSULTATION_INTEGRATION_TESTS=true npm run test:consultations:
 
 1. Guarda fotografías propias o con licencia comercial en `public/images/products/`.
 2. Lee [`public/images/products/README.md`](./public/images/products/README.md).
-3. Añade los datos verificados en `src/data/products.ts`.
-4. Configura `commerce` y `published: true` únicamente cuando nombre, descripción, precio, categoría, disponibilidad, imágenes y textos legales sean correctos.
+3. Añade o actualiza los datos verificados en `src/data/products.ts`.
+4. Configura `commerce` y `published: true` únicamente cuando nombre, descripción, precio, categoría, disponibilidad, imágenes, autorización y textos legales sean correctos.
 
 Si una imagen falta o no carga, la interfaz muestra «Imagen próximamente». No se incluyen productos, precios, testimonios ni fotografías de producto inventados.
 

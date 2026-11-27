@@ -1,6 +1,6 @@
 # Imágenes de producto
 
-Los diez borradores actuales no tienen una fotografía verificada. La interfaz muestra el estado «Imagen próximamente» y no sustituye las imágenes ausentes por contenido inventado.
+El catálogo actual incluye las imágenes WebP de las diez referencias configuradas en `src/data/products.ts`. Antes de publicar, confirma que cada imagen representa exactamente el producto que se puede dispensar y que su procedencia y derechos de uso están documentados.
 
 ## Añadir una imagen principal
 

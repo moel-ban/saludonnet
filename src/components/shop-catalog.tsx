@@ -16,10 +16,12 @@ import {
   type CardProduct,
 } from './product-card';
 
-const catalog: readonly CardProduct[] = [
-  ...informationalCatalog,
-  ...publishedProducts,
-];
+// Once the reviewed commercial catalog is available, do not render the
+// older informational mirrors as duplicate cards. They remain available on
+// their dedicated routes for the safety and source material.
+const catalog: readonly CardProduct[] = publishedProducts.length > 0
+  ? publishedProducts
+  : informationalCatalog;
 
 const categories = [
   'Todos',

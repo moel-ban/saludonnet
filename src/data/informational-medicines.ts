@@ -96,7 +96,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Cenforce 100',
     h1: 'Cenforce 100: información sobre sildenafilo 100 mg',
     category: 'Información sobre sildenafilo',
-    image: '/images/products/product-01.webp',
+    image: '/images/products/cenforce-100-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Cenforce 100.',
     shortDescription:
       'Ficha informativa no comercial sobre un producto con sildenafilo en España, con composición, presentación y límites de verificación claramente separados.',
@@ -190,7 +190,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Cenforce 150',
     h1: 'Cenforce 150: información sobre sildenafilo 150 mg',
     category: 'Información sobre sildenafilo',
-    image: '/images/products/product-02.webp',
+    image: '/images/products/cenforce-150-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Cenforce 150.',
     shortDescription:
       'Ficha informativa no comercial sobre una dosis de sildenafilo superior a la habitual, con especial cautela por la falta de documentación regulatoria española.',
@@ -284,7 +284,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Cenforce 200',
     h1: 'Cenforce 200: sildenafilo declarado y límites de prueba',
     category: 'Información sobre sildenafilo',
-    image: '/images/products/product-03.webp',
+    image: '/images/products/cenforce-200-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Cenforce 200.',
     shortDescription:
       'Ficha informativa no comercial sobre una presentación de sildenafilo 200 mg cuya composición solo consta por declaración de envase o catálogo.',
@@ -376,7 +376,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Cenforce-D',
     h1: 'Cenforce-D: sildenafilo y dapoxetina declarados',
     category: 'Información sobre combinaciones',
-    image: '/images/products/product-04.webp',
+    image: '/images/products/cenforce-d.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Cenforce-D.',
     shortDescription:
       'Ficha informativa no comercial sobre una combinación declarada de sildenafilo y dapoxetina, sin registro sanitario verificable en España.',
@@ -466,7 +466,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Super Kamagra',
     h1: 'Super Kamagra: composición declarada en fuentes oficiales',
     category: 'Información sobre combinaciones',
-    image: '/images/products/product-05.webp',
+    image: '/images/products/super-kamagra.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Super Kamagra.',
     shortDescription:
       'Ficha informativa no comercial sobre una combinación de sildenafilo y dapoxetina identificada por autoridades no españolas, sin licencia verificable en España o Reino Unido.',
@@ -557,7 +557,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Vidalista Black 80',
     h1: 'Vidalista Black 80: tadalafilo declarado sin confirmación oficial',
     category: 'Información sobre tadalafilo',
-    image: '/images/products/product-06.webp',
+    image: '/images/products/vidalista-80-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Vidalista Black 80.',
     shortDescription:
       'Ficha informativa no comercial sobre una presentación de tadalafilo 80 mg cuyos datos proceden de material comercial y no de fuentes regulatorias.',
@@ -648,7 +648,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Vidalista 60',
     h1: 'Vidalista 60: tadalafilo declarado y sin ficha CIMA',
     category: 'Información sobre tadalafilo',
-    image: '/images/products/product-07.webp',
+    image: '/images/products/vidalista-60-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Vidalista 60.',
     shortDescription:
       'Ficha informativa no comercial sobre una referencia de tadalafilo 60 mg sin documentación regulatoria española y con identidad declarada en catálogos.',
@@ -738,7 +738,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Vidalista 20',
     h1: 'Vidalista 20: información sobre tadalafilo 20 mg declarado',
     category: 'Información sobre tadalafilo',
-    image: '/images/products/product-08.webp',
+    image: '/images/products/vidalista-20-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Vidalista 20.',
     shortDescription:
       'Ficha informativa no comercial sobre una dosis declarada de tadalafilo 20 mg sin registro español consultable ni prospecto verificado.',
@@ -829,7 +829,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Vidalista 40',
     h1: 'Vidalista 40: tadalafilo 40 mg declarado sin verificación',
     category: 'Información sobre tadalafilo',
-    image: '/images/products/product-09.webp',
+    image: '/images/products/vidalista-40-mg.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Vidalista 40.',
     shortDescription:
       'Ficha informativa no comercial sobre una dosis declarada de tadalafilo 40 mg sin documentación regulatoria española ni fuente oficial de composición.',
@@ -919,7 +919,7 @@ export const informationalMedicines: InformationalMedicine[] = [
     name: 'Kamagra Oral Jelly',
     h1: 'Kamagra Oral Jelly: sildenafilo declarado en gel oral',
     category: 'Información sobre sildenafilo',
-    image: '/images/products/product-10.webp',
+    image: '/images/products/kamagra-oral-jelly.webp',
     imageAlt: 'Imagen local asignada a la ficha informativa de Kamagra Oral Jelly.',
     shortDescription:
       'Ficha informativa no comercial sobre una presentación en gel de sildenafilo identificada como no autorizada por fuentes regulatorias externas.',
