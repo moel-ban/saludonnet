@@ -1,0 +1,59 @@
+.informational {
+  border-color: color-mix(in srgb, var(--forest) 34%, var(--line));
+}
+
+.photo {
+  background: color-mix(in srgb, var(--sage-pale) 45%, var(--paper));
+}
+
+.badge {
+  background: var(--sage-pale);
+  color: var(--forest);
+  border-color: color-mix(in srgb, var(--forest) 28%, transparent);
+}
+
+.facts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.8rem 0 0;
+}
+
+.facts div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.facts dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--charcoal);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: 0.65rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  align-items: flex-end;
+}
+
+@media (max-width: 640px) {
+  .facts div {
+    grid-template-columns: 1fr;
+  }
+}

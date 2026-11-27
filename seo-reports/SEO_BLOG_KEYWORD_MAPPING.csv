@@ -1,0 +1,11 @@
+status,url,primary_keyword,secondary_semantic_keywords,search_intent,distinguishing_role,indexability
+approved,/blog/disfuncion-erectil-causas-evaluacion-tratamiento,disfunción eréctil causas y tratamiento,"evaluación clínica; causas físicas y psicológicas; opciones de tratamiento",Informativa clínica general,Guía profunda de evaluación y categorías,index-follow
+approved,/blog/sildenafilo-que-es-como-funciona,qué es el sildenafilo y cómo funciona,"mecanismo; indicación; contraindicaciones; supervisión",Informativa farmacológica,Identidad y funcionamiento general,index-follow
+approved,/blog/viagra-que-es-para-que-sirve-opciones,Viagra qué es,"marca y principio activo; sildenafilo; opciones; seguridad",Informativa de marca,Diferencia marca-principio activo,index-follow
+approved,/blog/salud-sexual-masculina-ereccion-deseo-eyaculacion,salud sexual masculina,"deseo; erección; eyaculación; orgasmo; consentimiento",Informativa holística,Diferencia dimensiones de la respuesta sexual,index-follow
+approved,/blog/no-puedo-mantener-la-ereccion,no puedo mantener la erección,"pérdida de erección; ansiedad; causas; consulta",Informativa sintomática,Responde a un patrón concreto,index-follow
+approved,/blog/testosterona-baja-hombres-causas-sintomas,testosterona baja en hombres,"hipogonadismo; síntomas; análisis; fertilidad",Informativa hormonal,Diagnóstico y límites de una cifra,index-follow
+approved,/blog/problemas-ereccion-50-anos,problemas de erección a los 50,"edad; riesgo cardiovascular; prevención; pareja",Informativa por etapa vital,Segmento de edad con prevención,index-follow
+approved,/blog/como-mejorar-la-ereccion-habitos-consejos,cómo mejorar la erección con hábitos,"ejercicio; sueño; tabaco; alcohol; estrés",Informativa de autocuidado,Hábitos y expectativas realistas,index-follow
+approved,/blog/efectos-secundarios-sildenafilo,efectos secundarios del sildenafilo,"reacciones adversas; señales de alarma; farmacovigilancia",Informativa de seguridad,Reconocimiento y seguimiento de efectos,index-follow
+draft,/blog/salud-sexual-masculina-pareja-ereccion-ansiedad,problemas de erección en pareja y ansiedad,"ansiedad de rendimiento; comunicación; presión; apoyo psicosexual",Informativa relacional,Romper el círculo presión-evitación y preparar ayuda,noindex-follow

@@ -1,0 +1,33 @@
+'use client';
+
+import { useState } from 'react';
+import { AddToCart } from './add-to-cart';
+import { PackChoice, type PackChoiceVariant } from './pack-choice';
+import styles from './pack-choice.module.css';
+import { moneyFromCents } from '@/lib/store';
+
+export function ProductPurchasePanel({ id, variants }: { id: string; variants: readonly PackChoiceVariant[] }) {
+  const [selectedId, setSelectedId] = useState(variants[0]?.id ?? '');
+  const variant = variants.find(candidate => candidate.id === selectedId) ?? variants[0];
+
+  if (!variant) {
+    return <div className="detail-purchase-panel" data-selected-price-cents="0">
+      <div className="catalog-preview-note"><strong>Compra no disponible.</strong><span>Esta referencia no tiene una presentación disponible para la venta.</span></div>
+    </div>;
+  }
+
+  const units = variant.unitsPerPack ?? 1;
+  const isPack = units > 1;
+
+  return <div className="detail-purchase-panel" data-selected-variant={variant.id} data-selected-units={units} data-selected-price-cents={variant.priceCents}>
+    <div className="detail-purchase-heading">
+      <div className="detail-purchase-price"><span>Precio</span><strong>{moneyFromCents(variant.priceCents)}</strong></div>
+      <span className="detail-stock-badge is-available">Pedido disponible</span>
+    </div>
+    <PackChoice variants={variants} value={variant.id} onChange={setSelectedId} layout="buttons"/>
+    <div className="detail-presentation"><span>Presentación</span><strong>{variant.label}</strong></div>
+    <p className={styles.packNote}>{isPack ? `${units} unidades por pack. La cantidad se cuenta en packs.` : 'Cantidad en unidades.'}</p>
+    <AddToCart id={id} available variantId={variant.id} quantityUnit={isPack ? 'pack' : 'unidad'}/>
+    <p className="detail-purchase-note">La disponibilidad definitiva se confirmará durante la preparación.</p>
+  </div>;
+}

@@ -1,0 +1,77 @@
+import { approvedPackSizes, products, type ProductVariant } from '@/data/products';
+import type { CheckoutInput } from './validation';
+
+export const localDemoCommerceEnabled = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
+export const DEMO_VARIANT_ID = 'demo-unit';
+export const DEMO_PACK_VARIANT_PREFIX = 'demo-pack-';
+
+export function demoPackVariantId(units: number) {
+  return `${DEMO_PACK_VARIANT_PREFIX}${units}`;
+}
+
+export const demoPriceCentsByProductId = {
+  P1: 890,
+  P2: 1290,
+  P3: 1190,
+  P4: 990,
+  P5: 990,
+  P6: 690,
+  P7: 490,
+  P8: 590,
+  P9: 390,
+  P10: 290,
+} as const;
+
+export function demoPriceCents(productId: string) {
+  return demoPriceCentsByProductId[productId as keyof typeof demoPriceCentsByProductId];
+}
+
+export function demoVariantDefinitions(productId: string): ProductVariant[] {
+  const priceCents = demoPriceCents(productId);
+  if (priceCents === undefined) return [];
+  const variant = (id: string, label: string, unitsPerPack: number): ProductVariant => ({
+    id, label, priceCents: priceCents * unitsPerPack, available: true, unitsPerPack,
+  });
+  return [
+    variant(DEMO_VARIANT_ID, 'Unidad', 1),
+    ...approvedPackSizes.map(units => variant(demoPackVariantId(units), `Pack de ${units} unidades`, units)),
+  ];
+}
+
+export function demoCartProduct(id: string) {
+  const product = products.find(candidate => candidate.id === id);
+  const variants = demoVariantDefinitions(id);
+  if (!product || !variants.length) return undefined;
+  return {
+    id: product.id,
+    slug: product.slug,
+    displayName: product.name,
+    productName: product.category,
+    primaryImage: product.image,
+    mode: 'demo' as const,
+    packVariants: variants.map(variant => ({ ...variant, price: variant.priceCents / 100 })),
+  };
+}
+
+export function priceDemoOrder(input: CheckoutInput) {
+  const lines = new Set<string>();
+  const items = input.items.map(item => {
+    const product = products.find(candidate => candidate.id === item.productId);
+    const variant = demoVariantDefinitions(item.productId).find(candidate => candidate.id === item.variantId);
+    const key = `${item.productId}:${item.variantId}`;
+    if (!product || !variant) throw new Error('DEMO_PRODUCT_UNAVAILABLE');
+    if (lines.has(key)) throw new Error('DEMO_DUPLICATE_LINE');
+    lines.add(key);
+    return {
+      productId: product.id,
+      productName: product.name,
+      variantId: variant.id,
+      variantLabel: variant.label,
+      unitsPerPack: variant.unitsPerPack ?? 1,
+      quantity: item.quantity,
+      unitPriceCents: variant.priceCents,
+      lineTotalCents: variant.priceCents * item.quantity,
+    };
+  });
+  return { items, subtotalCents: items.reduce((sum, item) => sum + item.lineTotalCents, 0) };
+}

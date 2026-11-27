@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+}
+
+enum NotificationType {
+  OWNER_ORDER
+  CUSTOMER_RECEIPT
+}
+
+enum DeliveryStatus {
+  PENDING
+  PROCESSING
+  RETRY
+  SENT
+  FAILED
+  UNKNOWN
+}
+
+model Order {
+  id              String             @id @default(uuid()) @db.Uuid
+  idempotencyKey  String             @unique @db.Uuid
+  requestHash     String
+  accessTokenHash String
+  accessExpiresAt DateTime
+  customerName    String
+  customerFirstName String?
+  customerLastName  String?
+  customerEmail   String
+  customerPhone   String
+  shippingAddress String
+  city            String
+  postalCode      String
+  province        String
+  countryCode     String             @default("ES")
+  currency        String             @default("EUR")
+  subtotalCents   Int
+  shippingCents   Int
+  totalCents      Int
+  status          OrderStatus        @default(NEW)
+  paymentStatus   PaymentStatus      @default(PENDING)
+  paymentMethod   String             @default("CASH_ON_DELIVERY")
+  policyVersion   String
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  items           OrderItem[]
+  notifications   EmailOutbox[]
+  statusEvents    OrderStatusEvent[]
+
+  @@index([createdAt, id])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id                  String @id @default(uuid()) @db.Uuid
+  orderId             String @db.Uuid
+  order               Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  productId           String
+  productNameSnapshot String
+  variantId           String
+  variantSnapshot     String
+  quantity            Int
+  unitPriceCents      Int
+  lineTotalCents      Int
+
+  @@unique([orderId, productId, variantId])
+}
+
+model EmailOutbox {
+  id                String           @id @default(uuid()) @db.Uuid
+  orderId           String           @db.Uuid
+  order             Order            @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  recipient         String
+  notificationType  NotificationType
+  deliveryStatus    DeliveryStatus   @default(PENDING)
+  retryCount        Int              @default(0)
+  lastErrorCategory String?
+  nextAttemptAt     DateTime         @default(now())
+  lockedAt          DateTime?
+  sentAt            DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@unique([orderId, notificationType])
+  @@index([deliveryStatus, nextAttemptAt])
+}
+
+model AdminUser {
+  id                       String                    @id @default(uuid()) @db.Uuid
+  email                    String                    @unique
+  passwordHash             String
+  role                     String                    @default("ADMIN")
+  active                   Boolean                   @default(true)
+  createdAt                DateTime                  @default(now())
+  sessions                 AdminSession[]
+  statusEvents             OrderStatusEvent[]
+  consultationStatusEvents ConsultationStatusEvent[]
+}
+
+model AdminSession {
+  tokenHash String    @id
+  userId    String    @db.Uuid
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([expiresAt])
+}
+
+model OrderStatusEvent {
+  id        String      @id @default(uuid()) @db.Uuid
+  orderId   String      @db.Uuid
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  actorId   String      @db.Uuid
+  actor     AdminUser   @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  from      OrderStatus
+  to        OrderStatus
+  createdAt DateTime    @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+model RateLimitBucket {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model EnvironmentBinding {
+  id          String @id
+  environment String
+}
+
+enum ConsultationNotificationType {
+  OWNER_CONTACT
+  CONTACT_RECEIPT
+}
+
+enum ConsultationStatus {
+  NEW
+  CONTACTED
+  APPOINTMENT_PENDING
+  APPOINTMENT_SCHEDULED
+  CLOSED
+}
+
+model ConsultationRequest {
+  id               String                    @id @default(uuid()) @db.Uuid
+  reference        String                    @unique
+  idempotencyKey   String                    @unique @db.Uuid
+  requestHash      String
+  sessionTokenHash String
+  name             String
+  email            String
+  phone            String?
+  privacyVersion   String
+  status           ConsultationStatus        @default(NEW)
+  consentedAt      DateTime                  @default(now())
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  notifications    ConsultationEmailOutbox[]
+  statusEvents     ConsultationStatusEvent[]
+
+  @@index([createdAt, id])
+  @@index([status, createdAt])
+}
+
+model ConsultationEmailOutbox {
+  id                String                       @id @default(uuid()) @db.Uuid
+  consultationId    String                       @db.Uuid
+  consultation      ConsultationRequest          @relation(fields: [consultationId], references: [id], onDelete: Restrict)
+  notificationType  ConsultationNotificationType
+  deliveryStatus    DeliveryStatus               @default(PENDING)
+  retryCount        Int                          @default(0)
+  lastErrorCategory String?
+  nextAttemptAt     DateTime                     @default(now())
+  lockedAt          DateTime?
+  sentAt            DateTime?
+  createdAt         DateTime                     @default(now())
+  updatedAt         DateTime                     @updatedAt
+
+  @@unique([consultationId, notificationType])
+  @@index([deliveryStatus, nextAttemptAt])
+}
+
+model ConsultationStatusEvent {
+  id             String              @id @default(uuid()) @db.Uuid
+  consultationId String              @db.Uuid
+  consultation   ConsultationRequest @relation(fields: [consultationId], references: [id], onDelete: Restrict)
+  actorId        String              @db.Uuid
+  actor          AdminUser           @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  from           ConsultationStatus
+  to             ConsultationStatus
+  createdAt      DateTime            @default(now())
+
+  @@index([consultationId, createdAt])
+}

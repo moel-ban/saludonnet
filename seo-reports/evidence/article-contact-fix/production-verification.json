@@ -1,0 +1,86 @@
+{
+  "environment": "production",
+  "observations": [
+    {
+      "viewport": 1440,
+      "blog": {
+        "cards": 10,
+        "publishedCards": 9,
+        "draftCards": 1,
+        "previewHeading": "Vista previa editorial",
+        "previewAction": "Abrir vista previa editorial",
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "overflow": false
+      },
+      "contact": {
+        "h1": "Contacta con saludonnet",
+        "form": true,
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "lang": "es-ES",
+        "overflow": false
+      }
+    },
+    {
+      "viewport": 768,
+      "blog": {
+        "cards": 10,
+        "publishedCards": 9,
+        "draftCards": 1,
+        "previewHeading": "Vista previa editorial",
+        "previewAction": "Abrir vista previa editorial",
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "overflow": false
+      },
+      "contact": {
+        "h1": "Contacta con saludonnet",
+        "form": true,
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "lang": "es-ES",
+        "overflow": false
+      }
+    },
+    {
+      "viewport": 390,
+      "blog": {
+        "cards": 10,
+        "publishedCards": 9,
+        "draftCards": 1,
+        "previewHeading": "Vista previa editorial",
+        "previewAction": "Abrir vista previa editorial",
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "overflow": false
+      },
+      "contact": {
+        "h1": "Contacta con saludonnet",
+        "form": true,
+        "desktopContact": true,
+        "mobileContact": true,
+        "footerContact": true,
+        "lang": "es-ES",
+        "overflow": false
+      }
+    }
+  ],
+  "draft": {
+    "status": 200,
+    "noindex": true,
+    "canonical": "https://www.saludonnet24.es/blog/salud-sexual-masculina-pareja-ereccion-ansiedad",
+    "excludedFromSitemap": true
+  },
+  "contact": {
+    "status": 200,
+    "canonical": "https://www.saludonnet24.es/contact",
+    "includedInSitemap": true
+  },
+  "browserErrors": []
+}

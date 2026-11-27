@@ -1,0 +1,38 @@
+{
+  "testedAt": "2026-11-20T11:47:09.500Z",
+  "testOrigin": "https://seo-preview.invalid",
+  "note": "Reserved .invalid origin used only for production-equivalent SEO validation; not a claimed production domain.",
+  "lighthouseSeoScore": 100,
+  "checks": {
+    "home": {
+      "status": 200,
+      "robots": "index, follow",
+      "canonical": "https://seo-preview.invalid",
+      "absoluteSchema": true
+    },
+    "medical": {
+      "status": 200,
+      "robots": "index, follow",
+      "canonical": "https://seo-preview.invalid/viagra",
+      "absoluteSchema": true
+    },
+    "nonIndexableShop": {
+      "status": 200,
+      "robots": "noindex, follow",
+      "canonical": null
+    },
+    "robots": {
+      "status": 200,
+      "text": "User-Agent: *\nAllow: /\n\nHost: https://seo-preview.invalid\nSitemap: https://seo-preview.invalid/sitemap.xml"
+    },
+    "sitemap": {
+      "status": 200,
+      "urlCount": 13,
+      "allAbsolute": true,
+      "containsShop": false,
+      "containsLocalhost": false
+    }
+  },
+  "failures": [],
+  "passed": true
+}

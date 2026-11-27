@@ -1,0 +1,3 @@
+import { metadataFor } from '@/lib/seo';
+export const metadata = metadataFor('/age-policy');
+export default function AgePolicy() { return <div className="wrap editorial-page legal-page"><span className="kicker dark">ACCESO PARA ADULTOS</span><h1>Contenido dirigido a mayores de 18 años</h1><p className="lead">El sitio aborda salud sexual e intimidad con un lenguaje claro y respetuoso.</p><div className="editorial-panel"><h2>Uso responsable</h2><p>El contenido y el catálogo están dirigidos a personas adultas. Si tienes una duda sobre síntomas, interacciones o un tratamiento, habla con un médico o farmacéutico.</p><p>La orientación para mayores de 18 años se comunica de forma visible en la cabecera, el pie y esta página.</p></div></div>; }

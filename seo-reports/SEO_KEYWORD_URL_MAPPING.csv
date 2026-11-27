@@ -1,0 +1,15 @@
+url,indexability,primary_keyword,secondary_keywords,primary_intent,status,recommendation
+"/","indexable cuando exista dominio","saludonnet","parafarmacia online España; cuidado personal","navegacional","optimizada","Concentrar marca y actividad real"
+"/shop","noindex","catálogo saludonnet","cuidado personal; parafarmacia","comercial legítima","bloqueada por falta de productos publicados","Mantener noindex hasta disponer de oferta verificable"
+"/about","indexable cuando exista dominio","sobre saludonnet","enfoque editorial; parafarmacia","confianza","existente","Completar titular y revisión editorial solo con datos reales"
+"/faq","indexable cuando exista dominio","preguntas frecuentes saludonnet","pedidos; entregas; catálogo","soporte","existente","Separar preguntas comerciales y sanitarias cuando se revise el contenido"
+"/contact","indexable cuando exista dominio","contacto saludonnet","consulta general","navegacional","existente","No prometer atención sanitaria no verificada"
+"/privacy","noindex","privacidad saludonnet","tratamiento de datos","legal","existente","Sin objetivo orgánico"
+"/terms","noindex","términos saludonnet","condiciones de uso","legal","existente","Sin objetivo orgánico"
+"/shipping","noindex","envíos saludonnet","devoluciones","soporte","existente","Mantener noindex mientras falten condiciones confirmadas"
+"/cart","noindex","cesta","","transaccional","protegida","Excluir de rastreo e índice"
+"/carrito","noindex","cesta","","transaccional","alias","Resolver la duplicidad solo con aprobación de arquitectura"
+"/checkout","noindex","checkout","","transaccional","protegida","Excluir de rastreo e índice"
+"/order-confirmation","noindex","confirmación de pedido","","privada","protegida","Excluir de rastreo e índice"
+"rutas sanitarias heredadas","requiere decisión","no asignada en esta estrategia","","sanitaria YMYL","fuera del alcance legal seguro","Revisión jurídica y profesional antes de decidir indexación, consolidación o retirada"
+
