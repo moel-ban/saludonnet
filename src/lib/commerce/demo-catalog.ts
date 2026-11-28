@@ -6,7 +6,9 @@ import type { CheckoutInput } from './validation';
 // verified variant IDs as the server checkout.
 export const localDemoCommerceEnabled =
   process.env.NODE_ENV === 'test'
-  || (process.env.NODE_ENV === 'development' && process.env.ORDERING_ENABLED !== 'true');
+  || (process.env.NODE_ENV === 'development'
+    && process.env.ORDERING_ENABLED !== 'true'
+    && process.env.NEXT_PUBLIC_ORDERING_ENABLED !== 'true');
 export const DEMO_VARIANT_ID = 'demo-unit';
 export const DEMO_PACK_VARIANT_PREFIX = 'demo-pack-';
 
