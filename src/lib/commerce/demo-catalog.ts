@@ -1,7 +1,12 @@
 import { approvedPackSizes, products, type ProductVariant } from '@/data/products';
 import type { CheckoutInput } from './validation';
 
-export const localDemoCommerceEnabled = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
+// Development uses demo prices only while real ordering is disabled. Once a
+// local environment enables ordering, the browser cart must use the same
+// verified variant IDs as the server checkout.
+export const localDemoCommerceEnabled =
+  process.env.NODE_ENV === 'test'
+  || (process.env.NODE_ENV === 'development' && process.env.ORDERING_ENABLED !== 'true');
 export const DEMO_VARIANT_ID = 'demo-unit';
 export const DEMO_PACK_VARIANT_PREFIX = 'demo-pack-';
 
