@@ -9,6 +9,12 @@ export function verifiedPostgresUrl(connectionString: string) {
   const url = new URL(connectionString);
   if (!['postgres:', 'postgresql:'].includes(url.protocol)) throw new Error('DATABASE_URL_INVALID');
   const sslMode = url.searchParams.get('sslmode');
+  const localDevelopmentDatabase = process.env.APP_ENV === 'development'
+    && ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
+  if (localDevelopmentDatabase && (!sslMode || ['disable', 'prefer', 'require'].includes(sslMode))) {
+    url.searchParams.set('sslmode', 'disable');
+    return url.toString();
+  }
   if (!sslMode || sslMode === 'prefer' || sslMode === 'require' || sslMode === 'verify-ca') {
     url.searchParams.set('sslmode', 'verify-full');
   } else if (sslMode !== 'verify-full') throw new Error('DATABASE_SSL_REQUIRED');
