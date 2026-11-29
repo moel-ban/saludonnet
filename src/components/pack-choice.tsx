@@ -10,6 +10,7 @@ export type PackChoiceVariant = {
   compareAtPriceCents?: number;
   unitsPerPack?: number;
   available?: boolean;
+  stock?: number;
   isDefault?: boolean;
 };
 
@@ -22,12 +23,18 @@ type PackChoiceProps = {
 
 export function PackChoice({ variants, value, onChange, layout = 'buttons' }: PackChoiceProps) {
   const options = variants.filter(variant => variant.available !== false);
+  const labelFor = (variant: PackChoiceVariant) => {
+    if (variant.unitsPerPack && variant.unitsPerPack > 1 && /^\d+\s+Unidades$/i.test(variant.label)) {
+      return `Pack de ${variant.unitsPerPack} unidades`;
+    }
+    return variant.label;
+  };
   if (options.length < 2) return null;
 
   if (layout === 'select') {
     return <label className={styles.selectLabel}>Presentación
       <select className={styles.select} value={value} onChange={event => onChange(event.target.value)} data-pack-choice="select">
-        {options.map(variant => <option key={variant.id} value={variant.id}>{variant.label} · {moneyFromCents(variant.priceCents)}</option>)}
+        {options.map(variant => <option key={variant.id} value={variant.id}>{labelFor(variant)} · {moneyFromCents(variant.priceCents)}</option>)}
       </select>
     </label>;
   }
@@ -42,7 +49,7 @@ export function PackChoice({ variants, value, onChange, layout = 'buttons' }: Pa
       data-variant-id={variant.id}
       onClick={() => onChange(variant.id)}
     >
-      <span>{variant.label}</span>
+      <span>{labelFor(variant)}</span>
         <span className={styles.optionPrice}>
           {moneyFromCents(variant.priceCents)}
           {variant.compareAtPriceCents && variant.compareAtPriceCents > variant.priceCents ? (

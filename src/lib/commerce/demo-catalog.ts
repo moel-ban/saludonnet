@@ -46,8 +46,14 @@ export function demoVariantDefinitions(productId: string): ProductVariant[] {
   }
   const priceCents = demoPriceCents(productId);
   if (priceCents === undefined) return [];
+  const stockByUnits = new Map((product?.commerce?.variants ?? []).map(variant => [variant.unitsPerPack ?? 1, variant.stock]));
   const variant = (id: string, label: string, unitsPerPack: number): ProductVariant => ({
-    id, label, priceCents: priceCents * unitsPerPack, available: true, unitsPerPack,
+    id,
+    label,
+    priceCents: priceCents * unitsPerPack,
+    available: true,
+    stock: stockByUnits.get(unitsPerPack) ?? stockByUnits.get(1),
+    unitsPerPack,
   });
   return [
     variant(DEMO_VARIANT_ID, 'Unidad', 1),
