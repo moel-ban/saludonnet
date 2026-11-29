@@ -7,8 +7,9 @@ import styles from './pack-choice.module.css';
 import { moneyFromCents } from '@/lib/store';
 
 export function ProductPurchasePanel({ id, variants }: { id: string; variants: readonly PackChoiceVariant[] }) {
-  const [selectedId, setSelectedId] = useState(variants[0]?.id ?? '');
-  const variant = variants.find(candidate => candidate.id === selectedId) ?? variants[0];
+  const defaultVariant = variants.find(candidate => candidate.isDefault) ?? variants[0];
+  const [selectedId, setSelectedId] = useState(defaultVariant?.id ?? '');
+  const variant = variants.find(candidate => candidate.id === selectedId) ?? defaultVariant;
 
   if (!variant) {
     return <div className="detail-purchase-panel" data-selected-price-cents="0">
@@ -21,7 +22,7 @@ export function ProductPurchasePanel({ id, variants }: { id: string; variants: r
 
   return <div className="detail-purchase-panel" data-selected-variant={variant.id} data-selected-units={units} data-selected-price-cents={variant.priceCents}>
     <div className="detail-purchase-heading">
-      <div className="detail-purchase-price"><span>Precio</span><strong>{moneyFromCents(variant.priceCents)}</strong></div>
+        <div className="detail-purchase-price"><span>Precio</span><strong>{moneyFromCents(variant.priceCents)}</strong>{variant.compareAtPriceCents && variant.compareAtPriceCents > variant.priceCents ? <del className="product-compare-price">{moneyFromCents(variant.compareAtPriceCents)}</del> : null}</div>
       <span className="detail-stock-badge is-available">Pedido disponible</span>
     </div>
     <PackChoice variants={variants} value={variant.id} onChange={setSelectedId} layout="buttons"/>

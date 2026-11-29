@@ -2,7 +2,7 @@
 
 Sitio de parafarmacia construido con Next.js App Router, React, TypeScript, Prisma y PostgreSQL. La experiencia está en español y el flujo comprable admite exclusivamente cosmética, complementos alimenticios, higiene y ortopedia menor revisados de forma manual.
 
-> **Catálogo configurado.** El proyecto incluye las diez referencias del catálogo Meravia Farma con sus imágenes oficiales, presentaciones y precios. El checkout permanece protegido por configuración: solo se activa cuando se completan la revisión comercial y regulatoria, la migración, las credenciales y las comprobaciones de producción.
+> **Catálogo configurado.** El proyecto incluye las trece referencias del catálogo Meravia Farma con sus imágenes, presentaciones, precios y metadatos principales. El checkout permanece protegido por configuración: solo se activa cuando se completan la revisión comercial y regulatoria, la migración, las credenciales y las comprobaciones de producción.
 
 ## Desarrollo local
 
@@ -24,7 +24,7 @@ npm run test:orders
 npm run build
 ```
 
-En `npm run dev`, las diez referencias P1–P10 disponen de precios fijos de demostración y de un flujo local de cesta. Este modo depende de la compilación de desarrollo y de un host loopback; no procesa pagos ni envía correos. El checkout real requiere la configuración operativa y regulatoria completa descrita en `.env.example`.
+En `npm run dev`, las trece referencias P1–P13 disponen de precios fijos de demostración y de un flujo local de cesta. Este modo depende de la compilación de desarrollo y de un host loopback; no procesa pagos ni envía correos. El checkout real requiere la configuración operativa y regulatoria completa descrita en `.env.example`.
 
 Para probar específicamente el flujo local, inicia `npm run dev` y, en otra terminal, ejecuta:
 
@@ -75,7 +75,7 @@ APP_ENV=test RUN_CONSULTATION_INTEGRATION_TESTS=true npm run test:consultations:
 - `/` — portada informativa y acceso al clúster de salud sexual masculina.
 - `/salud-sexual-masculina` — guía principal.
 - `/problemas-de-ereccion`, `/viagra`, `/sildenafilo`, `/tadalafilo` y `/sildenafilo-vs-tadalafilo` — guías con fuentes oficiales.
-- `/shop` — catálogo de diez referencias con imagen, presentación y precio; la compra depende de las banderas de habilitación del entorno.
+- `/shop` — catálogo de trece referencias con imagen, presentación y precio; la compra depende de las banderas de habilitación del entorno.
 - `/shop/[slug]` — ficha dinámica no indexable de cada borrador.
 - `/carrito` — cesta persistida en `localStorage`; `/cart` se conserva como ruta compatible.
 - `/checkout` — registro seguro de pedidos; permanece deshabilitado hasta cumplir toda la configuración y disponer de productos permitidos revisados.

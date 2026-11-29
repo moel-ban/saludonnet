@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { approvedPackSizes, permittedCatalogProduct, type Product } from '../src/data/products';
+import { permittedCatalogProduct, type Product } from '../src/data/products';
 import { eligibleProduct, SHIPPING_CENTS } from '../src/lib/commerce/catalog';
-import { DEMO_VARIANT_ID, demoPackVariantId } from '../src/lib/commerce/demo-catalog';
+import { DEMO_VARIANT_ID, demoPackSizes, demoPackVariantId } from '../src/lib/commerce/demo-catalog';
 import { checkoutSchema, canTransition, customerSchema } from '../src/lib/commerce/validation';
 import { classifySmtpError, escapeHtml, receipt } from '../src/lib/server/email';
 import { controlledTestCatalog, priceOrder } from '../src/lib/server/orders';
@@ -71,9 +71,9 @@ describe('trusted catalog and checkout validation', () => {
 
   test('keeps controlled test prices isolated from the production catalog', () => {
     const catalog = controlledTestCatalog();
-    assert.equal(catalog.length, 10);
-    assert.deepEqual(catalog.map(item => item.id), ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10']);
-    assert.deepEqual(catalog.map(item => item.commerce?.variants[0].priceCents), [890, 1290, 1190, 990, 990, 690, 490, 590, 390, 290]);
+    assert.equal(catalog.length, 13);
+    assert.deepEqual(catalog.map(item => item.id), ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13']);
+    assert.deepEqual(catalog.map(item => item.commerce?.variants[0].priceCents), [890, 1290, 1190, 990, 990, 690, 490, 590, 390, 290, 995, 995, 995]);
     assert.equal(catalog.every(eligibleProduct), true);
   });
 
@@ -81,8 +81,8 @@ describe('trusted catalog and checkout validation', () => {
     const catalog = controlledTestCatalog();
     for (const item of catalog) {
       const variants = item.commerce!.variants;
-      assert.deepEqual(variants.map(variant => variant.id), [DEMO_VARIANT_ID, ...approvedPackSizes.map(demoPackVariantId)]);
-      assert.deepEqual(variants.map(variant => variant.unitsPerPack), [1, ...approvedPackSizes]);
+      assert.deepEqual(variants.map(variant => variant.id), [DEMO_VARIANT_ID, ...demoPackSizes.map(demoPackVariantId)]);
+      assert.deepEqual(variants.map(variant => variant.unitsPerPack), [1, ...demoPackSizes]);
       assert.equal(variants.every(variant => variant.available), true);
       for (const variant of variants) assert.equal(variant.priceCents, variants[0].priceCents * (variant.unitsPerPack ?? 1));
     }

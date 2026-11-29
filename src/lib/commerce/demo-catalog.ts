@@ -1,4 +1,4 @@
-import { approvedPackSizes, products, type ProductVariant } from '@/data/products';
+import { products, type ProductVariant } from '@/data/products';
 import type { CheckoutInput } from './validation';
 
 // Development uses demo prices only while real ordering is disabled. Once a
@@ -11,6 +11,7 @@ export const localDemoCommerceEnabled =
     && process.env.NEXT_PUBLIC_ORDERING_ENABLED !== 'true');
 export const DEMO_VARIANT_ID = 'demo-unit';
 export const DEMO_PACK_VARIANT_PREFIX = 'demo-pack-';
+export const demoPackSizes = [10, 20, 30] as const;
 
 export function demoPackVariantId(units: number) {
   return `${DEMO_PACK_VARIANT_PREFIX}${units}`;
@@ -27,6 +28,9 @@ export const demoPriceCentsByProductId = {
   P8: 590,
   P9: 390,
   P10: 290,
+  P11: 995,
+  P12: 995,
+  P13: 995,
 } as const;
 
 export function demoPriceCents(productId: string) {
@@ -34,6 +38,12 @@ export function demoPriceCents(productId: string) {
 }
 
 export function demoVariantDefinitions(productId: string): ProductVariant[] {
+  const product = products.find(candidate => candidate.id === productId);
+  const realOrderingMode = process.env.ORDERING_ENABLED === 'true'
+    || process.env.NEXT_PUBLIC_ORDERING_ENABLED === 'true';
+  if (realOrderingMode && product?.commerce?.variants.length) {
+    return product.commerce.variants.map(variant => ({ ...variant }));
+  }
   const priceCents = demoPriceCents(productId);
   if (priceCents === undefined) return [];
   const variant = (id: string, label: string, unitsPerPack: number): ProductVariant => ({
@@ -41,7 +51,7 @@ export function demoVariantDefinitions(productId: string): ProductVariant[] {
   });
   return [
     variant(DEMO_VARIANT_ID, 'Unidad', 1),
-    ...approvedPackSizes.map(units => variant(demoPackVariantId(units), `Pack de ${units} unidades`, units)),
+    ...demoPackSizes.map(units => variant(demoPackVariantId(units), `Pack de ${units} unidades`, units)),
   ];
 }
 

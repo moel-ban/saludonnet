@@ -1,6 +1,6 @@
 # Imágenes de producto
 
-El catálogo actual incluye las imágenes WebP de las diez referencias configuradas en `src/data/products.ts`. Antes de publicar, confirma que cada imagen representa exactamente el producto que se puede dispensar y que su procedencia y derechos de uso están documentados.
+El catálogo actual incluye las imágenes de las trece referencias configuradas en `src/data/products.ts`. Antes de publicar, confirma que cada imagen representa exactamente el producto que se puede dispensar y que su procedencia y derechos de uso están documentados.
 
 ## Añadir una imagen principal
 

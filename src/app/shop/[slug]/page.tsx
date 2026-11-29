@@ -49,8 +49,13 @@ export default async function ProductPage({ params }: Props) {
     <div className="detail-grid">
       <div className="detail-media"><div className="detail-photo"><ProductImage src={product.image} alt={product.imageAlt || `Imagen pendiente para ${product.name}`} sizes="(max-width: 780px) calc(100vw - 36px), 48vw" priority className="detail-product-image"/></div></div>
       <section className="detail-copy"><span className="product-category">{product.category}</span><h1>{product.name}</h1><p>{product.description}</p>
-        <ProductPurchasePanel id={product.id} variants={cartProduct?.packVariants ?? []}/>
+         <ProductPurchasePanel id={product.id} variants={cartProduct?.packVariants ?? []}/>
       </section>
     </div>
+    {product.longDescription ? <section className="detail-long-copy" dangerouslySetInnerHTML={{ __html: product.longDescription }} /> : null}
+    {product.attributes?.length ? <section className="detail-attributes" aria-labelledby="product-attributes-title">
+      <h2 id="product-attributes-title">Información del producto</h2>
+      <dl>{product.attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </section> : null}
   </div></>;
 }

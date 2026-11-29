@@ -78,6 +78,13 @@
   white-space: nowrap;
 }
 
+.saleBadge {
+  top: 50px;
+  background: #d87955;
+  border-color: #d87955;
+  color: #ffffff;
+}
+
 .body {
   flex: 1;
   min-width: 0;
@@ -234,6 +241,20 @@
   font-size: 19px;
   font-weight: 700;
   line-height: 1;
+}
+
+.comparePrice,
+.optionCompare {
+  margin-left: 7px;
+  color: #87938c;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.optionCompare {
+  margin-left: 5px;
+  font-size: 10px;
 }
 
 .addButton {

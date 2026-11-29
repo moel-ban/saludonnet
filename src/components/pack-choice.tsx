@@ -7,8 +7,10 @@ export type PackChoiceVariant = {
   id: string;
   label: string;
   priceCents: number;
+  compareAtPriceCents?: number;
   unitsPerPack?: number;
   available?: boolean;
+  isDefault?: boolean;
 };
 
 type PackChoiceProps = {
@@ -41,7 +43,12 @@ export function PackChoice({ variants, value, onChange, layout = 'buttons' }: Pa
       onClick={() => onChange(variant.id)}
     >
       <span>{variant.label}</span>
-      <span className={styles.optionPrice}>{moneyFromCents(variant.priceCents)}</span>
+        <span className={styles.optionPrice}>
+          {moneyFromCents(variant.priceCents)}
+          {variant.compareAtPriceCents && variant.compareAtPriceCents > variant.priceCents ? (
+            <del className={styles.optionCompare}>{moneyFromCents(variant.compareAtPriceCents)}</del>
+          ) : null}
+        </span>
     </button>)}
   </div>;
 }

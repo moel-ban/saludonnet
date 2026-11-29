@@ -31,6 +31,7 @@ export type CardProduct = {
   imageAlt?: string;
   availability?: 'disponible' | 'agotado' | 'proximamente';
   commerce?: Product['commerce'];
+  badge?: string;
   informational?: InformationalCardData;
 };
 
@@ -57,8 +58,14 @@ export function ProductCard({ product, informational, variant = 'default' }: Pro
   const cart = informational ? undefined : interactiveCartProduct(product.id);
   const packVariants = cart?.packVariants ?? [];
   const firstVariant = packVariants[0];
-  const selectedVariant = packVariants.find(variant => variant.id === selectedVariantId) ?? firstVariant;
+  const defaultVariant = packVariants.find(variant => variant.isDefault) ?? firstVariant;
+  const selectedVariant = packVariants.find(variant => variant.id === selectedVariantId) ?? defaultVariant;
   const displayVariant = selectedVariant ?? product.commerce?.variants[0];
+  const lowestVariant = packVariants.reduce((lowest, variant) => !lowest || variant.priceCents < lowest.priceCents ? variant : lowest, undefined as (typeof packVariants)[number] | undefined);
+  const lowestCompareAt = packVariants
+    .map(variant => variant.compareAtPriceCents)
+    .filter((price): price is number => typeof price === 'number' && price > (lowestVariant?.priceCents ?? 0))
+    .sort((a, b) => a - b)[0];
   const canAdd = hydrated && Boolean(firstVariant);
   const cardDescription = Array.isArray(product.description) ? product.description[0] : product.description;
 
@@ -106,6 +113,7 @@ export function ProductCard({ product, informational, variant = 'default' }: Pro
       <Link href={`/shop/${product.slug}`} className={`${styles.media} ${mediaTone(product.category)}`} aria-label={`Ver ${product.name}`}>
         <ProductImage src={product.image} alt={product.imageAlt || `Fotografía de ${product.name}`} sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw" className={styles.image}/>
         <span className={styles.badge}>{product.category}</span>
+        {product.badge ? <span className={`${styles.badge} ${styles.saleBadge}`}>{product.badge}</span> : null}
       </Link>
       <div className={styles.body}>
         <div className={styles.copy}>
@@ -116,8 +124,11 @@ export function ProductCard({ product, informational, variant = 'default' }: Pro
         <div className={styles.commerceControls}>
           <PackChoice variants={packVariants} value={displayVariant?.id ?? ''} onChange={setSelectedVariantId} layout="select"/>
           <div className={styles.priceRow}>
-            <span className={styles.priceLabel}>Precio</span>
-            <strong className={styles.priceValue}>{displayVariant ? moneyFromCents(displayVariant.priceCents) : 'Pendiente'}</strong>
+            <span className={styles.priceLabel}>Desde</span>
+            <strong className={styles.priceValue}>{lowestVariant ? moneyFromCents(lowestVariant.priceCents) : 'Pendiente'}</strong>
+            {lowestCompareAt ? (
+              <del className={styles.comparePrice}>{moneyFromCents(lowestCompareAt)}</del>
+            ) : null}
           </div>
           <button
             type="button"
@@ -170,6 +181,7 @@ export function ProductCard({ product, informational, variant = 'default' }: Pro
     <Link href={`/shop/${product.slug}`} className="product-photo" aria-label={`Ver ${product.name}`}>
       <ProductImage src={product.image} alt={product.imageAlt || `Fotografía de ${product.name}`} sizes="(max-width: 360px) 100vw, (max-width: 780px) 50vw, (max-width: 1080px) 33vw, 25vw" className="product-illustration"/>
       <span className={`availability-badge ${cart?.mode === 'demo' ? 'disponible' : product.availability ?? 'proximamente'}`}>{availabilityLabel}</span>
+      {product.badge ? <span className="availability-badge disponible">{product.badge}</span> : null}
     </Link>
     <div className="product-card-body">
       <div className="product-card-copy">
@@ -179,9 +191,12 @@ export function ProductCard({ product, informational, variant = 'default' }: Pro
       </div>
       <div className="product-card-purchase">
         <PackChoice variants={packVariants} value={displayVariant?.id ?? ''} onChange={setSelectedVariantId} layout="select"/>
-        <div className="product-card-price">
-          <span>Precio</span>
-          <strong className="product-price">{displayVariant ? moneyFromCents(displayVariant.priceCents) : 'Pendiente'}</strong>
+         <div className="product-card-price">
+           <span>Precio</span>
+           <strong className="product-price">{lowestVariant ? moneyFromCents(lowestVariant.priceCents) : 'Pendiente'}</strong>
+           {lowestCompareAt ? (
+             <del className="product-compare-price">{moneyFromCents(lowestCompareAt)}</del>
+           ) : null}
         </div>
         <button
           type="button"
